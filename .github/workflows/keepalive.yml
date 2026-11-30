@@ -20,7 +20,7 @@ jobs:
     steps:
       - name: Ping /api/health
         env:
-          URL: https://aula-clara.onrender.com/api/health
+          URL: https://aula-clara-mb2w.onrender.com/api/health
         run: |
           echo "Ping a $URL"
           code=$(curl -sS -o /tmp/health.json -w "%{http_code}" --max-time 90 "$URL" || true)
