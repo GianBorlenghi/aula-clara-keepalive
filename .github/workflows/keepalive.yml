@@ -1,0 +1,28 @@
+name: Keepalive Aula Clara
+
+on:
+  schedule:
+    # GitHub usa UTC. Cada 5 minutos.
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keepalive-aula-clara
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping /api/health
+        env:
+          URL: https://aula-clara.onrender.com/api/health
+        run: |
+          echo "Ping a $URL"
+          code=$(curl -sS -o /tmp/health.json -w "%{http_code}" --max-time 90 "$URL" || true)
+          echo "HTTP $code"
+          cat /tmp/health.json 2>/dev/null || true
